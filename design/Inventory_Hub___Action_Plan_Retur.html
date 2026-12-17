@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Action Plan Retur — Inventory Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="904e3ecbf292ff83===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1D4ED8',
+        'canvas-gray': '#F8FAFC',
+        'clearance-bg': '#FEF3C7',
+        'clearance-text': '#92400E',
+        'clearance-accent': '#D97706',
+        'bulk-bg': '#EEF2FF',
+        'bulk-text': '#3730A3',
+        'bulk-accent': '#4F46E5',
+        'disposal-bg': '#FEE2E2',
+        'disposal-text': '#991B1B',
+        'disposal-accent': '#DC2626',
+        'approved-bg': '#DCFCE7',
+        'approved-text': '#166534',
+        'approved-accent': '#16A34A',
+        'pending-bg': '#DBEAFE',
+        'pending-text': '#1E40AF',
+        'draft-bg': '#F1F5F9',
+        'draft-text': '#334155',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'sheet-enter': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-[80px]">
+
+    <!-- Hub Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg py-md">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warehouse</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <div class="flex items-center gap-xs">
+              <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Inventory Hub</h1>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-approved-bg text-approved-text">
+                <span class="w-1.5 h-1.5 rounded-full bg-approved-accent"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Sinkron</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gudang Utama · Toko 012</p>
+          </div>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Scan Barcode Cepat" onclick="window.location.href=&#39;../form-input-retur/FormInputRetur.html&#39;" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-light-primary-container text-light-on-primary-container shrink-0 active:scale-[0.96] transition-transform duration-tap-feedback ease-tap-feedback">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_scanner</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg flex flex-col gap-lg">
+
+      <!-- Hub KPI Overview Card -->
+      <section aria-label="Ringkasan Inventory Hub" class="bg-light-primary text-light-on-primary rounded-md p-lg flex flex-col gap-md shadow-sm">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Total Stok Retur Aktif</span>
+            <div class="flex items-baseline gap-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary tabular-nums">42</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">SKU tercatat</span>
+            </div>
+          </div>
+          <button type="button" onclick="setQuickFilter(&#39;menunggu&#39;)" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">hourglass_top</span>
+            <span data-design-text-token="label-sm" class="tabular-nums">9 Antrean MD</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm pt-sm border-t border-light-on-primary/20">
+          <button type="button" onclick="setQuickFilter(&#39;cuci-gudang&#39;)" class="rounded-DEFAULT bg-light-surface-container-lowest/10 hover:bg-light-surface-container-lowest/20 px-sm py-sm text-left flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Cuci Gudang</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">18</span>
+          </button>
+          <button type="button" onclick="setQuickFilter(&#39;kilo&#39;)" class="rounded-DEFAULT bg-light-surface-container-lowest/10 hover:bg-light-surface-container-lowest/20 px-sm py-sm text-left flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Kilo</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">8</span>
+          </button>
+          <button type="button" onclick="setQuickFilter(&#39;pemusnahan&#39;)" class="rounded-DEFAULT bg-light-surface-container-lowest/10 hover:bg-light-surface-container-lowest/20 px-sm py-sm text-left flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Pemusnahan</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">7</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Aksi Cepat Hub -->
+      <section aria-label="Aksi Cepat Hub" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Aksi Cepat</h2>
+        <div class="grid grid-cols-4 gap-sm">
+          <a href="../form-input-retur/FormInputRetur.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-md px-xs flex flex-col items-center justify-center gap-xs text-center hover:border-light-primary active:scale-[0.97] transition-transform duration-tap-feedback ease-tap-feedback">
+            <span class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Scan SKU</span>
+          </a>
+
+          <a href="../form-input-retur/FormInputRetur.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-md px-xs flex flex-col items-center justify-center gap-xs text-center hover:border-light-primary active:scale-[0.97] transition-transform duration-tap-feedback ease-tap-feedback">
+            <span class="w-10 h-10 rounded-DEFAULT bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Input Baru</span>
+          </a>
+
+          <button type="button" onclick="setQuickFilter(&#39;cuci-gudang&#39;)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-md px-xs flex flex-col items-center justify-center gap-xs text-center hover:border-light-primary active:scale-[0.97] transition-transform duration-tap-feedback ease-tap-feedback">
+            <span class="w-10 h-10 rounded-DEFAULT bg-clearance-bg text-clearance-text flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Clearance</span>
+          </button>
+
+          <button type="button" onclick="setQuickFilter(&#39;disetujui&#39;)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-md px-xs flex flex-col items-center justify-center gap-xs text-center hover:border-light-primary active:scale-[0.97] transition-transform duration-tap-feedback ease-tap-feedback">
+            <span class="w-10 h-10 rounded-DEFAULT bg-approved-bg text-approved-text flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Disetujui</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Search & Filter Chips -->
+      <section aria-label="Pencarian dan Filter" class="flex flex-col gap-md">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+          <span class="sr-only">Cari SKU, Nama Produk, Supplier, atau MD</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-light-outline absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="searchInput" type="search" placeholder="Cari SKU, Produk, Supplier, atau MD..." class="w-full min-h-[44px] pl-[40px] pr-md py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar pb-xs" role="group" aria-label="Filter disposisi">
+          <button data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm">Semua</span>
+          </button>
+          <button data-filter="cuci-gudang" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm">Cuci Gudang</span>
+          </button>
+          <button data-filter="kilo" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm">Kilo</span>
+          </button>
+          <button data-filter="pemusnahan" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm">Pemusnahan</span>
+          </button>
+          <button data-filter="draft" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm">Draft</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Antrean Inventory Retur -->
+      <section aria-label="Daftar Pengajuan Retur" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Antrean Inventory Retur</h2>
+          <span id="resultCount" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5 item ditampilkan</span>
+        </div>
+
+        <div id="cardsList" class="flex flex-col gap-md">
+
+          <!-- Card 1 -->
+          <a href="../detail-pengajuan/DetailPengajuan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="cuci-gudang" data-status="disetujui" data-search="SKU-884120 Susu UHT Full Cream 1L PT Frisian Flag Rina" class="return-card block bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md hover:border-light-primary active:scale-[0.99] transition-transform duration-tap-feedback ease-tap-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4HwMK4GNElxebdsEs9nTlRfjVlBOAEYrIdolVKwC41GVeXNmwN9dMHu94f8tYjmH3mSIxi9CG7Fd8I7CpT3HcY0IQo8eXHhhud1smlJ26jCj7KUaAi92JNfKFodwXNnoq2SdaUuVjvdQMW9JyFaDfYYollhm-KqNejnSqMY9N4bz-GrJWpLLMk7JSSHj3FTR3FJm-lTlMGQ2_Gw7Vhu9mbzMKGTdTj9gbW9UcY3ijbd26X0ilnw" alt="Foto Susu UHT Full Cream 1L" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0 border border-light-surface-container bg-light-surface-container-low" data-stitch-original-src="1e92a44515c240df===../../images/ret_susu_uht.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SKU-884120</span>
+                  <span data-component-id="badge-approved" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-approved-bg text-approved-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Disetujui</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Susu UHT Full Cream 1L</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">24 Pcs</span>
+                  <span class="text-light-outline">·</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PT Frisian Flag</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">MD: Rina</span>
+                  <span data-component-id="badge-clearance" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-clearance-bg text-clearance-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">sell</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuci Gudang</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="../detail-pengajuan/DetailPengajuan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="kilo" data-status="menunggu" data-search="SKU-441905 Beras Premium Setra Ramos 5Kg PT Food Station Budi" class="return-card block bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md hover:border-light-primary active:scale-[0.99] transition-transform duration-tap-feedback ease-tap-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCxlD14b5S_LMMjnu_WO6fpOWbMHbiDfWtoH5XQD2RY8JV405ZFfogmeYjI_pZpPlNithYWvj2UiBxT_6BcRGO8lvAMbMdFEwEkQDhh0AvqFizo_uCN5XJl3j4hn4dP_UAospgeQFrdSlAgIyWJcUTmpUwm_byQPuuoOGwqn9eWa93CysVjXYZku1kewMtFIkkACmZw7hmffgdmFciH3qOmUaqbwyKOEqWli9j8dqMCX8OWiOnJchHmPk" alt="Foto Beras Premium Setra Ramos 5Kg" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0 border border-light-surface-container bg-light-surface-container-low" data-stitch-original-src="f982d4478c887241===../../images/ret_beras_sobek.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SKU-441905</span>
+                  <span data-component-id="badge-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-pending-bg text-pending-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Menunggu MD</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Beras Premium Setra Ramos 5Kg</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">15 Kg</span>
+                  <span class="text-light-outline">·</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PT Food Station</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">MD: Budi</span>
+                  <span data-component-id="badge-bulk" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-bulk-bg text-bulk-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">scale</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Kiloan</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="../detail-pengajuan/DetailPengajuan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="pemusnahan" data-status="disetujui" data-search="SKU-209311 Set Piring Keramik Putih 6pcs CV Sinar Keramik Dewi" class="return-card block bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md hover:border-light-primary active:scale-[0.99] transition-transform duration-tap-feedback ease-tap-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAM9IXLEz653udpYzOJRYk18TancuddkHZ4DNJ504mHQmSjz5_mjOJRS9AV059dlRToikZdo6F_WiwYceOveuSs-v5UMAQ6HBkiy2CQhrENDFM3qIQLo7MrFdEqt9BPrK7Srid0dYcf_1eNCqaQLV53RBqL58dxuspJ5rSraywjV8KlaFgUpSX7NXwB7moRf1myyIjjdW2T04w8cSsrZQ4MC2yRWdYzAClhc5LXi2hlWdmDsyYP1H-JtcCQ2A" alt="Foto Set Piring Keramik Putih" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0 border border-light-surface-container bg-light-surface-container-low" data-stitch-original-src="288339e855aba56b===../../images/ret_keramik_pecah.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SKU-209311</span>
+                  <span data-component-id="badge-approved" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-approved-bg text-approved-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Disetujui</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Set Piring Keramik Putih 6pcs</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">4 Box</span>
+                  <span class="text-light-outline">·</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CV Sinar Keramik</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">MD: Dewi</span>
+                  <span data-component-id="badge-disposal" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-disposal-bg text-disposal-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">delete_forever</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Pemusnahan</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 4 -->
+          <a href="../detail-pengajuan/DetailPengajuan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="cuci-gudang" data-status="menunggu" data-search="SKU-773104 Minyak Goreng Pouch 2L PT Salim Ivomas Rina" class="return-card block bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md hover:border-light-primary active:scale-[0.99] transition-transform duration-tap-feedback ease-tap-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNuceQ_fVZ03rGrNmbshF2bmxnXDzMII3Ngm3_cyTW6vyKbfhyRNpkQA_1NHh7dlDUEWv4gIX09P3Ze8NWNNvOj3Lu3Q6-JKMMfZHOIQsoQZTo1y6SjLYeTTozpuRjLUlmn6qwwUwqih22U_YBNLwr9Z8JreqOu4OEBzwFx6h2ns_lSWtd5EQ2voClh9ZjHhHGa0qxk5rJWVyI92KPlumOk9lL5BUOmlXk7awfpLtrThDipfI--Nqs1Ialkg" alt="Foto Minyak Goreng Pouch 2L" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0 border border-light-surface-container bg-light-surface-container-low" data-stitch-original-src="588daaccf65a87d1===../../images/ret_minyak_goreng.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SKU-773104</span>
+                  <span data-component-id="badge-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-pending-bg text-pending-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Menunggu MD</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Minyak Goreng Pouch 2L</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">12 Pcs</span>
+                  <span class="text-light-outline">·</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PT Salim Ivomas</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">MD: Rina</span>
+                  <span data-component-id="badge-clearance" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-clearance-bg text-clearance-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">sell</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuci Gudang</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 5 -->
+          <a href="../detail-pengajuan/DetailPengajuan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="cuci-gudang" data-status="draft" data-search="SKU-552819 Biskuit Kaleng Assorted 400g PT Mayora Indah Andi" class="return-card block bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md hover:border-light-primary active:scale-[0.99] transition-transform duration-tap-feedback ease-tap-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA29TwD6o4AxnwpPkAra6ne2qht65xlg-Uf40QZ_JA18VWv0MQfOrQVnKTsc4pjkn-3QSpti09uwmQpkGAqhbF7Pzm6n6o-vVDqsxPVD7A9ovan-6Su5rmkw7l1bzHvLBHiFAw_SopmoU1z98GDpSDKXGKaZP1yrvw-GcZ1Pgs8PlWidX6PX4GN2TCBUBv-1KVM91IUyok9tNirvMeyhgpQoJ8RQ1ys4fHuyAS4HQDO4KboDkDbdFdr6nmGGCg" alt="Foto Biskuit Kaleng Assorted 400g" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0 border border-light-surface-container bg-light-surface-container-low" data-stitch-original-src="924de5bfae2f4b96===../../images/ret_biskuit_karton.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SKU-552819</span>
+                  <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-draft-bg text-draft-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">edit_note</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Draft</span>
+                  </span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Biskuit Kaleng Assorted 400g</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">8 Pcs</span>
+                  <span class="text-light-outline">·</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PT Mayora Indah</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">MD: Andi</span>
+                  <span data-component-id="badge-clearance" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-clearance-bg text-clearance-text">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">sell</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuci Gudang</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2xl text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[32px] text-light-outline" aria-hidden="true">search_off</span>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Tidak ada data retur ditemukan</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Coba ubah kata kunci pencarian atau pilih filter lain.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Hub Navigation -->
+    <nav aria-label="Navigasi Inventory Hub" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-3">
+        <a href="./InventoryHub.html" class="min-h-[56px] py-sm flex flex-col items-center justify-center gap-xs text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warehouse</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Hub Retur</span>
+        </a>
+        <a href="../form-input-retur/FormInputRetur.html" class="min-h-[56px] py-sm flex flex-col items-center justify-center gap-xs text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tambah Retur</span>
+        </a>
+        <a href="../detail-pengajuan/DetailPengajuan.html" class="min-h-[56px] py-sm flex flex-col items-center justify-center gap-xs text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Riwayat</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    var activeFilter = 'all';
+
+    function applyFilters() {
+      var searchInput = document.getElementById('searchInput');
+      var cards = document.querySelectorAll('.return-card');
+      var resultCount = document.getElementById('resultCount');
+      var emptyState = document.getElementById('emptyState');
+      var query = (searchInput.value || '').trim().toLowerCase();
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var category = card.getAttribute('data-category');
+        var status = card.getAttribute('data-status');
+        var haystack = (card.getAttribute('data-search') || '').toLowerCase();
+
+        var matchesFilter =
+          activeFilter === 'all' ||
+          (activeFilter === 'draft' || activeFilter === 'menunggu' || activeFilter === 'disetujui'
+            ? status === activeFilter
+            : category === activeFilter);
+        var matchesQuery = !query || haystack.indexOf(query) !== -1;
+
+        if (matchesFilter && matchesQuery) {
+          card.removeAttribute('hidden');
+          visible++;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      resultCount.textContent = visible + ' item ditampilkan';
+      if (visible === 0) {
+        emptyState.removeAttribute('hidden');
+      } else {
+        emptyState.setAttribute('hidden', '');
+      }
+    }
+
+    function setQuickFilter(filterKey) {
+      activeFilter = filterKey;
+      document.querySelectorAll('.filter-chip').forEach(function (c) {
+        var isSelected = c.getAttribute('data-filter') === filterKey;
+        c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          c.className = 'filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap shrink-0';
+        } else {
+          c.className = 'filter-chip inline-flex items-center min-h-[36px] px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap shrink-0';
+        }
+      });
+      applyFilters();
+    }
+
+    (function () {
+      var searchInput = document.getElementById('searchInput');
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          setQuickFilter(chip.getAttribute('data-filter'));
+        });
+      });
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

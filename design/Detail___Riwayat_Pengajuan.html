@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Action Plan Retur — Detail &amp; Riwayat Pengajuan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="904e3ecbf292ff83===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1D4ED8',
+        'canvas-gray': '#F8FAFC',
+        'clearance-bg': '#FEF3C7',
+        'clearance-text': '#92400E',
+        'clearance-accent': '#D97706',
+        'bulk-bg': '#EEF2FF',
+        'bulk-text': '#3730A3',
+        'bulk-accent': '#4F46E5',
+        'disposal-bg': '#FEE2E2',
+        'disposal-text': '#991B1B',
+        'disposal-accent': '#DC2626',
+        'approved-bg': '#DCFCE7',
+        'approved-text': '#166534',
+        'approved-accent': '#16A34A',
+        'pending-bg': '#DBEAFE',
+        'pending-text': '#1E40AF',
+        'draft-bg': '#F1F5F9',
+        'draft-text': '#334155',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'sheet-enter': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-2xl">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg py-md">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <a href="../dashboard-pengajuan/DashboardPengajuan.html" data-component-id="button-icon-back" data-component-type="button" data-component-variant="secondary" aria-label="Kembali ke Dashboard" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-light-surface-container-low text-light-on-surface shrink-0 active:scale-[0.96] transition-transform duration-tap-feedback ease-tap-feedback">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Detail Pengajuan</h1>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">RET-2026-0842</p>
+          </div>
+        </div>
+
+        <span data-component-id="badge-approved" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-approved-bg text-approved-text shrink-0">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Disetujui</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg flex flex-col gap-lg">
+
+      <!-- Swipeable / Expandable Photo Gallery -->
+      <section aria-label="Galeri Foto Kerusakan" class="flex flex-col gap-sm">
+        <div class="relative rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+          <img id="mainPhoto" src="https://lh3.googleusercontent.com/aida/ALJJyrA4HwMK4GNElxebdsEs9nTlRfjVlBOAEYrIdolVKwC41GVeXNmwN9dMHu94f8tYjmH3mSIxi9CG7Fd8I7CpT3HcY0IQo8eXHhhud1smlJ26jCj7KUaAi92JNfKFodwXNnoq2SdaUuVjvdQMW9JyFaDfYYollhm-KqNejnSqMY9N4bz-GrJWpLLMk7JSSHj3FTR3FJm-lTlMGQ2_Gw7Vhu9mbzMKGTdTj9gbW9UcY3ijbd26X0ilnw" alt="Foto kondisi kemasan Susu UHT Full Cream 1L" class="w-full h-[220px] object-cover" data-stitch-original-src="1e92a44515c240df===../../images/ret_susu_uht.jpg">
+          <div class="absolute bottom-sm left-sm px-sm py-xs rounded-full bg-light-on-surface/80 text-light-surface-container-lowest">
+            <span id="galleryCounter" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1 / 2</span>
+          </div>
+          <button id="expandPhotoBtn" type="button" aria-label="Perbesar foto" class="absolute bottom-sm right-sm w-[40px] h-[40px] rounded-full bg-light-on-surface/80 text-light-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_full</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="selectGalleryImage(0, &#39;../../images/ret_susu_uht.jpg&#39;, this)" class="gallery-thumb w-16 h-16 rounded-DEFAULT overflow-hidden border-2 border-light-primary bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4HwMK4GNElxebdsEs9nTlRfjVlBOAEYrIdolVKwC41GVeXNmwN9dMHu94f8tYjmH3mSIxi9CG7Fd8I7CpT3HcY0IQo8eXHhhud1smlJ26jCj7KUaAi92JNfKFodwXNnoq2SdaUuVjvdQMW9JyFaDfYYollhm-KqNejnSqMY9N4bz-GrJWpLLMk7JSSHj3FTR3FJm-lTlMGQ2_Gw7Vhu9mbzMKGTdTj9gbW9UcY3ijbd26X0ilnw" alt="Thumbnail 1" class="w-full h-full object-cover" data-stitch-original-src="1e92a44515c240df===../../images/ret_susu_uht.jpg">
+          </button>
+          <button type="button" onclick="selectGalleryImage(1, &#39;../../images/ret_biskuit_karton.jpg&#39;, this)" class="gallery-thumb w-16 h-16 rounded-DEFAULT overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA29TwD6o4AxnwpPkAra6ne2qht65xlg-Uf40QZ_JA18VWv0MQfOrQVnKTsc4pjkn-3QSpti09uwmQpkGAqhbF7Pzm6n6o-vVDqsxPVD7A9ovan-6Su5rmkw7l1bzHvLBHiFAw_SopmoU1z98GDpSDKXGKaZP1yrvw-GcZ1Pgs8PlWidX6PX4GN2TCBUBv-1KVM91IUyok9tNirvMeyhgpQoJ8RQ1ys4fHuyAS4HQDO4KboDkDbdFdr6nmGGCg" alt="Thumbnail 2" class="w-full h-full object-cover" data-stitch-original-src="924de5bfae2f4b96===../../images/ret_biskuit_karton.jpg">
+          </button>
+        </div>
+      </section>
+
+      <!-- Structured Info Grid -->
+      <section aria-label="Informasi Produk Retur" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Susu UHT Full Cream 1L</h2>
+
+        <div class="grid grid-cols-2 gap-md pt-sm border-t border-light-surface-container">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SKU / Barcode</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">SKU-884120</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Qty Retur</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">24 Pcs</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Supplier</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">PT Frisian Flag</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Merchandiser (MD)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Rina (Dairy)</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tanggal Pengajuan</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">16 Des 2026, 09:15</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Status Pengajuan</span>
+            <div>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-sm py-xs rounded-full bg-approved-bg text-approved-text font-label text-label-sm">Disetujui</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlighted Card: Keterangan Kerusakan & Usulan Tindakan -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">report_problem</span>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Keterangan Kerusakan</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Kemasan karton luar penyok di bagian sudut akibat tumpukan palet gudang. Segel aluminium foil dalam masih utuh, tanggal kadaluarsa masih 4 bulan (Apr 2027).
+          </p>
+        </div>
+
+        <div class="pt-md border-t border-light-surface-container flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Usulan Tindakan</h3>
+            <span data-component-id="badge-clearance" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-DEFAULT bg-clearance-bg text-clearance-text">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">sell</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuci Gudang</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            Diskon 30% di rak Cuci Gudang (area kasir depan) selama 7 hari.
+          </p>
+        </div>
+      </article>
+
+      <!-- Approval Timeline / Status Tracker -->
+      <section aria-label="Riwayat Persetujuan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Riwayat Status</h2>
+
+        <ol class="flex flex-col gap-md">
+          <!-- Step 1: Draft -->
+          <li class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-approved-bg text-approved-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Draft</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">09:05</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dibuat oleh Andra (Staff Gudang)</p>
+            </div>
+          </li>
+
+          <!-- Step 2: Diajukan -->
+          <li class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-approved-bg text-approved-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Diajukan</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">09:15</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dikirim ke MD Rina untuk peninjauan</p>
+            </div>
+          </li>
+
+          <!-- Step 3: Disetujui MD/Manager -->
+          <li class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-approved-bg text-approved-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-approved-text">Disetujui MD / Manager</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">11:40</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Disetujui oleh Rina (MD) &amp; Hendra (Store Mgr)</p>
+            </div>
+          </li>
+
+          <!-- Step 4: Selesai -->
+          <li class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary">Selesai</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Menunggu Eksekusi</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Pindahkan stok ke rak Cuci Gudang dan tempel label diskon</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" hidden class="fixed inset-0 z-50 bg-light-on-surface/90 flex flex-col items-center justify-center p-lg">
+      <button id="closeLightbox" type="button" aria-label="Tutup pratinjau foto" class="self-end mb-md w-[44px] h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+      </button>
+      <img id="lightboxImg" src="https://lh3.googleusercontent.com/aida/ALJJyrA4HwMK4GNElxebdsEs9nTlRfjVlBOAEYrIdolVKwC41GVeXNmwN9dMHu94f8tYjmH3mSIxi9CG7Fd8I7CpT3HcY0IQo8eXHhhud1smlJ26jCj7KUaAi92JNfKFodwXNnoq2SdaUuVjvdQMW9JyFaDfYYollhm-KqNejnSqMY9N4bz-GrJWpLLMk7JSSHj3FTR3FJm-lTlMGQ2_Gw7Vhu9mbzMKGTdTj9gbW9UcY3ijbd26X0ilnw" alt="Pratinjau foto penuh" class="max-w-full max-h-[75vh] rounded-md object-contain" data-stitch-original-src="1e92a44515c240df===../../images/ret_susu_uht.jpg">
+    </div>
+
+  </div>
+
+  <script>
+    function selectGalleryImage(index, src, btn) {
+      document.getElementById('mainPhoto').src = src;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('galleryCounter').textContent = (index + 1) + ' / 2';
+      document.querySelectorAll('.gallery-thumb').forEach(function (thumb) {
+        thumb.className = 'gallery-thumb w-16 h-16 rounded-DEFAULT overflow-hidden border border-light-outline-variant bg-light-surface-container-low';
+      });
+      btn.className = 'gallery-thumb w-16 h-16 rounded-DEFAULT overflow-hidden border-2 border-light-primary bg-light-surface-container-low';
+    }
+
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      document.getElementById('expandPhotoBtn').addEventListener('click', function () {
+        lightbox.removeAttribute('hidden');
+      });
+      document.getElementById('closeLightbox').addEventListener('click', function () {
+        lightbox.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

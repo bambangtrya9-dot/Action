@@ -1,0 +1,6 @@
+{
+  "name": "Action Plan Retur — Inventory Hub",
+  "description": "Aplikasi manajemen stok retur gudang, input dokumentasi kerusakan, usulan disposisi (Cuci Gudang, Kilo, Pemusnahan), dan pelacakan persetujuan MD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
